@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 RUN useradd --create-home appuser
+RUN useradd --create-home appuser && chown -R appuser:appuser /usr/src/app
 USER appuser
 
 EXPOSE 8000
