@@ -33,7 +33,10 @@ jobs:
             - run: docker run -d --name lacrei-api -p 8000:8000 lacrei-api
             - name: Logs do container
               if: always()
-              run: docker logs lacrei-api || true
+              run: |
+                  docker ps -a
+                  docker inspect lacrei-api --format 'ExitCode={{.State.ExitCode}} Erro={{.State.Error}}'
+                  docker logs lacrei-api || true
             - run: |
                   for i in $(seq 1 15); do
                     curl -fs http://127.0.0.1:8000/health && break
